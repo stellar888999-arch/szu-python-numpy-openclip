@@ -3,3 +3,12 @@ __pycache__/
 .venv/
 openclip.npz
 results/
+report/build/
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.xdv
+report/*.synctex.gz
+report/figs/*.png
+tmp/

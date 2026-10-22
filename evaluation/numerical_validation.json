@@ -1,0 +1,96 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "openblas_num_threads": "4"
+  },
+  "tokens_exact_match": true,
+  "rtol": 0.0005,
+  "atol": 5e-05,
+  "reference": {
+    "image_embeddings": {
+      "shape": [
+        10,
+        512
+      ],
+      "max_absolute_error": 4.544854164123535e-07,
+      "mean_absolute_error": 6.265654661774533e-08,
+      "max_unit_norm_error": 5.960464477539063e-08
+    },
+    "text_embeddings": {
+      "shape": [
+        10,
+        512
+      ],
+      "max_absolute_error": 2.3096799850463867e-07,
+      "mean_absolute_error": 4.449531587624733e-08,
+      "max_unit_norm_error": 5.960464477539063e-08
+    }
+  },
+  "checks": [
+    {
+      "name": "patch_order",
+      "passed": true,
+      "patches_checked": 98
+    },
+    {
+      "name": "attention_scalar_reference",
+      "passed": true,
+      "max_absolute_error": 1.1102230246251565e-16,
+      "causal_and_noncausal": true
+    },
+    {
+      "name": "causal_future_invariance",
+      "passed": true
+    },
+    {
+      "name": "both_residual_paths",
+      "passed": true
+    },
+    {
+      "name": "first_eot_pooling",
+      "passed": true
+    },
+    {
+      "name": "loss_closed_form_and_stability",
+      "passed": true,
+      "identity_loss": 0.23954476622188467,
+      "expected_identity_loss": 0.2395447662218846
+    },
+    {
+      "name": "real_text_after_eot_invariance",
+      "passed": true,
+      "max_absolute_error": 0.0
+    },
+    {
+      "name": "real_image_batch_consistency",
+      "passed": true,
+      "max_absolute_error": 1.1175870895385742e-07
+    }
+  ],
+  "symmetric_clip_loss": 1.2921942248535493e-05,
+  "model_metadata": {
+    "model": "ViT-B-32",
+    "variant": "finetuned",
+    "parameters": 151277313,
+    "image_size": 224,
+    "patch_size": 32,
+    "visual_width": 768,
+    "visual_heads": 12,
+    "text_width": 512,
+    "text_heads": 8,
+    "layers": 12,
+    "context_length": 77,
+    "vocab_size": 49408,
+    "embed_dim": 512,
+    "activation": "GELU (erf)",
+    "precision": "float32",
+    "source_checkpoint": "C:\\Users\\Fanfy\\Desktop\\fylab\\open_clip-3.3.0\\runs\\newsclip_all_fit\\best.safetensors",
+    "source_sha256": "b0697ce0248541083d10e098db1db1334feff65122cb5c8e4b4b9fc032330d57",
+    "conversion": "lossless; original tensor names, shapes and float32 values"
+  },
+  "elapsed_seconds": 7.892482899999777
+}
