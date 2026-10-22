@@ -213,7 +213,8 @@ class ImageEncoder:
         output = self.post_norm(x) @ self.projection
 
         # Step 6: Sum squared features, then take sqrt for row lengths; [B,1]. [TODO-06]
-        raise NotImplementedError("TODO-06 Step 6")
+        squared = output * output
+        lengths = np.sqrt(squared.sum(axis=-1, keepdims=True))
 
         # Step 7: Clamp lengths below 1e-12 with boolean indexing. [TODO-06]
         raise NotImplementedError("TODO-06 Step 7")
