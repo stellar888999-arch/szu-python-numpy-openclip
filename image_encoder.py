@@ -81,7 +81,7 @@ class MultiHeadAttention:
         probabilities = np.exp(scores)
 
         # Step 10: Divide by each row's sum to obtain attention probabilities. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 10")
+        probabilities = probabilities / probabilities.sum(axis=-1, keepdims=True)
 
         # Step 11: Weight the values by these probabilities; [B,H,L,64]. [TODO-03]
         raise NotImplementedError("TODO-03 Step 11")
