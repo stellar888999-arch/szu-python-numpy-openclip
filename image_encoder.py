@@ -137,7 +137,7 @@ class TransformerBlock:
         x = x + attended
 
         # Step 4: Normalize again before the MLP; [B,L,D]. [TODO-04]
-        raise NotImplementedError("TODO-04 Step 4")
+        hidden = self.norm2(x)
 
         # Step 5: Apply the first linear layer; [B,L,D] -> [B,L,4D]. [TODO-04]
         raise NotImplementedError("TODO-04 Step 5")
