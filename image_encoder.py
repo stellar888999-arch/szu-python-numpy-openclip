@@ -206,7 +206,7 @@ class ImageEncoder:
             x = block(x, causal=False)
 
         # Step 4: Select CLS at token zero; [B,50,768] -> [B,768]. [TODO-06]
-        raise NotImplementedError("TODO-06 Step 4")
+        x = x[:, 0, :]
 
         # Step 5: Normalize CLS, then project into the shared space; [B,512]. [TODO-06]
         # visual.proj is already [in,out], so do NOT transpose it.
