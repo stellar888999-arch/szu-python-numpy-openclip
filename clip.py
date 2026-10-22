@@ -68,7 +68,7 @@ class CLIP:
                           for index in range(len(sums))]
 
             # Step 8: Average row losses for this retrieval direction. [TODO-09]
-            raise NotImplementedError("TODO-09 Step 8")
+            losses.append(sum(row_losses) / len(row_losses))
 
         # Step 9: Average the two directions and return a Python scalar. [TODO-09]
         raise NotImplementedError("TODO-09 Step 9")
