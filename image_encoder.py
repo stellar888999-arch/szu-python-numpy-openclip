@@ -75,7 +75,7 @@ class MultiHeadAttention:
                 scores[:, :, query, query + 1:] = -1e9
 
         # Step 8: Subtract each row's maximum before exponentiating; [B,H,L,1]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 8")
+        scores = scores - scores.max(axis=-1, keepdims=True)
 
         # Step 9: Exponentiate the shifted scores; [B,H,L,L]. [TODO-03]
         raise NotImplementedError("TODO-03 Step 9")
