@@ -50,7 +50,9 @@ class MultiHeadAttention:
         qkv = x @ self.qkv_weight.T + self.qkv_bias
 
         # Step 2: Slice the last axis into three D-feature arrays Q, K and V. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 2")
+        q = qkv[..., :self.width]
+        k = qkv[..., self.width:2 * self.width]
+        v = qkv[..., 2 * self.width:]
 
         # Step 3: Split each array into H heads; [B,L,D] -> [B,H,L,64]. (provided)
         q = self.split_heads(q)
