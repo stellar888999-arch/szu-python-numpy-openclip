@@ -134,7 +134,7 @@ class TransformerBlock:
         attended = self.attention(normalized, causal=causal)
 
         # Step 3: Add the attention output to the original input (first residual). [TODO-04]
-        raise NotImplementedError("TODO-04 Step 3")
+        x = x + attended
 
         # Step 4: Normalize again before the MLP; [B,L,D]. [TODO-04]
         raise NotImplementedError("TODO-04 Step 4")
