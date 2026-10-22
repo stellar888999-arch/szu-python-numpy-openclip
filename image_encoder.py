@@ -188,7 +188,7 @@ class ImageEncoder:
         cls = np.tile(self.cls, (images.shape[0], 1, 1))
 
         # Step 4: Prepend CLS to the patch sequence; [B,50,768]. [TODO-05]
-        raise NotImplementedError("TODO-05 Step 4")
+        x = np.concatenate((cls, patches), axis=1)
 
         # Step 5: Add the learned position vectors by broadcasting; [B,50,768]. [TODO-05]
         raise NotImplementedError("TODO-05 Step 5")
