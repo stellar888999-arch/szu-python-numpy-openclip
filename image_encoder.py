@@ -84,7 +84,7 @@ class MultiHeadAttention:
         probabilities = probabilities / probabilities.sum(axis=-1, keepdims=True)
 
         # Step 11: Weight the values by these probabilities; [B,H,L,64]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 11")
+        attended = probabilities @ v
 
         # Step 12: Move tokens before heads; [B,H,L,64] -> [B,L,H,64]. [TODO-03]
         raise NotImplementedError("TODO-03 Step 12")
