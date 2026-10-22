@@ -37,7 +37,7 @@ class CLIP:
         transposed = texts.T
 
         # Step 2: Multiply images [N,512] by texts [512,M] to obtain cosine scores. [TODO-08]
-        raise NotImplementedError("TODO-08 Step 2")
+        return images @ transposed
 
     def contrastive_loss(self, images, texts):
         """TODO-09: Average image-to-text/text-to-image cross-entropy for B pairs."""
