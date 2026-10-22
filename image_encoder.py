@@ -202,7 +202,8 @@ class ImageEncoder:
         x = self.pre_norm(x)
 
         # Step 3: Run all 12 Transformer layers with all image tokens visible. [TODO-06]
-        raise NotImplementedError("TODO-06 Step 3")
+        for block in self.blocks:
+            x = block(x, causal=False)
 
         # Step 4: Select CLS at token zero; [B,50,768] -> [B,768]. [TODO-06]
         raise NotImplementedError("TODO-06 Step 4")
