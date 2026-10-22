@@ -42,7 +42,7 @@ class CLIP:
     def contrastive_loss(self, images, texts):
         """TODO-09: Average image-to-text/text-to-image cross-entropy for B pairs."""
         # Step 1: Compute paired-batch cosine similarities; [B,B]. [TODO-09]
-        raise NotImplementedError("TODO-09 Step 1")
+        similarities = self.similarity(images, texts)
 
         # Step 2: Exponentiate the learned inverse-temperature parameter. (provided)
         scale = np.exp(self.weights['logit_scale'])
