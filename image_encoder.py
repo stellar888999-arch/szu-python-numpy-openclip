@@ -146,7 +146,7 @@ class TransformerBlock:
         hidden = self.gelu(hidden)
 
         # Step 7: Apply the second linear layer; [B,L,4D] -> [B,L,D]. [TODO-04]
-        raise NotImplementedError("TODO-04 Step 7")
+        hidden = hidden @ self.fc2_weight.T + self.fc2_bias
 
         # Step 8: Add the MLP output to x (second residual); [B,L,D]. [TODO-04]
         raise NotImplementedError("TODO-04 Step 8")
