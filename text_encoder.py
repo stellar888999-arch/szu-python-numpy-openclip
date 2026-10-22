@@ -36,7 +36,12 @@ class TextEncoder:
 
         # Step 4: Locate the first EOT=49407 token for each sample; [B]. [TODO-07]
         # EOT is the largest token ID; a basic loop also handles EOT inside user text.
-        raise NotImplementedError("TODO-07 Step 4")
+        positions = []
+        for row in tokens:
+            for position in range(len(row)):
+                if row[position] == 49407:
+                    positions.append(position)
+                    break
 
         # Step 5: Slice one EOT vector per sample, then stack; [B,512]. [TODO-07]
         raise NotImplementedError("TODO-07 Step 5")
