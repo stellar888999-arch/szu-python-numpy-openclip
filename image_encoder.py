@@ -60,7 +60,7 @@ class MultiHeadAttention:
         v = self.split_heads(v)
 
         # Step 4: Transpose K's last two axes; [B,H,L,64] -> [B,H,64,L]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 4")
+        k_transposed = k.transpose(0, 1, 3, 2)
 
         # Step 5: Multiply Q by K-transposed and divide by sqrt(64); [B,H,L,L]. [TODO-03]
         raise NotImplementedError("TODO-03 Step 5")
