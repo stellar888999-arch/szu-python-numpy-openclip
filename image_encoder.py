@@ -143,7 +143,7 @@ class TransformerBlock:
         hidden = hidden @ self.fc1_weight.T + self.fc1_bias
 
         # Step 6: Apply GELU to the 4D hidden features. [TODO-04]
-        raise NotImplementedError("TODO-04 Step 6")
+        hidden = self.gelu(hidden)
 
         # Step 7: Apply the second linear layer; [B,L,4D] -> [B,L,D]. [TODO-04]
         raise NotImplementedError("TODO-04 Step 7")
