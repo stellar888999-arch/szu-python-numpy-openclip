@@ -168,7 +168,7 @@ class ImageEncoder:
         patches = images.reshape(images.shape[0], 3, 7, 32, 7, 32)
 
         # Step 2: Put patch rows/columns before patch pixels; [B,7,7,3,32,32]. [TODO-01]
-        raise NotImplementedError("TODO-01 Step 2")
+        patches = patches.transpose(0, 2, 4, 1, 3, 5)
 
         # Step 3: Flatten in row-major patch order; 49 patches, 3*32*32=3072 pixels. [TODO-01]
         raise NotImplementedError("TODO-01 Step 3")
