@@ -220,5 +220,5 @@ class ImageEncoder:
         lengths[lengths < 1e-12] = 1e-12
 
         # Step 8: Divide each vector by its length using broadcasting; [B,512]. [TODO-06]
-        raise NotImplementedError("TODO-06 Step 8")
+        return output / lengths
 
