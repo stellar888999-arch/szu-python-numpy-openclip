@@ -191,7 +191,7 @@ class ImageEncoder:
         x = np.concatenate((cls, patches), axis=1)
 
         # Step 5: Add the learned position vectors by broadcasting; [B,50,768]. [TODO-05]
-        raise NotImplementedError("TODO-05 Step 5")
+        return x + self.position
 
     def __call__(self, images):
         """TODO-06: Return unit-length image vectors; [B,512]."""
