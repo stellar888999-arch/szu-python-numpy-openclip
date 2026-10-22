@@ -47,7 +47,7 @@ class MultiHeadAttention:
         """TODO-03: Compute H-head attention; input/output [B,L,D]."""
         # Step 1: Apply the combined linear projection; [B,L,D] -> [B,L,3D]. [TODO-03]
         # Original OpenCLIP linear weights are [out,in], so use weight.T.
-        raise NotImplementedError("TODO-03 Step 1")
+        qkv = x @ self.qkv_weight.T + self.qkv_bias
 
         # Step 2: Slice the last axis into three D-feature arrays Q, K and V. [TODO-03]
         raise NotImplementedError("TODO-03 Step 2")
