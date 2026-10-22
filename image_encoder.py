@@ -165,7 +165,7 @@ class ImageEncoder:
     def patchify(self, images):
         """TODO-01: Split [B,3,224,224] into forty-nine 32x32 patches; [B,49,3072]."""
         # Step 1: Separate patch-grid axes from pixels; [B,3,7,32,7,32]. [TODO-01]
-        raise NotImplementedError("TODO-01 Step 1")
+        patches = images.reshape(images.shape[0], 3, 7, 32, 7, 32)
 
         # Step 2: Put patch rows/columns before patch pixels; [B,7,7,3,32,32]. [TODO-01]
         raise NotImplementedError("TODO-01 Step 2")
