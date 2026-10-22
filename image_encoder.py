@@ -217,7 +217,7 @@ class ImageEncoder:
         lengths = np.sqrt(squared.sum(axis=-1, keepdims=True))
 
         # Step 7: Clamp lengths below 1e-12 with boolean indexing. [TODO-06]
-        raise NotImplementedError("TODO-06 Step 7")
+        lengths[lengths < 1e-12] = 1e-12
 
         # Step 8: Divide each vector by its length using broadcasting; [B,512]. [TODO-06]
         raise NotImplementedError("TODO-06 Step 8")
