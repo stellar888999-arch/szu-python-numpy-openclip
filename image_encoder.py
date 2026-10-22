@@ -199,7 +199,7 @@ class ImageEncoder:
         x = self.embed(images)
 
         # Step 2: Normalize the visual tokens before the Transformer. [TODO-06]
-        raise NotImplementedError("TODO-06 Step 2")
+        x = self.pre_norm(x)
 
         # Step 3: Run all 12 Transformer layers with all image tokens visible. [TODO-06]
         raise NotImplementedError("TODO-06 Step 3")
