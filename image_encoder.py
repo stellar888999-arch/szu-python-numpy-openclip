@@ -87,7 +87,7 @@ class MultiHeadAttention:
         attended = probabilities @ v
 
         # Step 12: Move tokens before heads; [B,H,L,64] -> [B,L,H,64]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 12")
+        attended = attended.transpose(0, 2, 1, 3)
 
         # Step 13: Join H heads back into D features; [B,L,H,64] -> [B,L,D]. [TODO-03]
         raise NotImplementedError("TODO-03 Step 13")
