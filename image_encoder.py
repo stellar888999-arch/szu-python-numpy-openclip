@@ -93,7 +93,7 @@ class MultiHeadAttention:
         attended = attended.reshape(x.shape[0], x.shape[1], self.width)
 
         # Step 14: Apply the output linear projection; [B,L,D]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 14")
+        return attended @ self.out_weight.T + self.out_bias
 
 class GELU:
     def __call__(self, x):
