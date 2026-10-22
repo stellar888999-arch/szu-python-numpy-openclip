@@ -78,7 +78,7 @@ class MultiHeadAttention:
         scores = scores - scores.max(axis=-1, keepdims=True)
 
         # Step 9: Exponentiate the shifted scores; [B,H,L,L]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 9")
+        probabilities = np.exp(scores)
 
         # Step 10: Divide by each row's sum to obtain attention probabilities. [TODO-03]
         raise NotImplementedError("TODO-03 Step 10")
