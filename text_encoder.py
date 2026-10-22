@@ -48,7 +48,7 @@ class TextEncoder:
 
         # Step 6: Project pooled vectors into the shared space; [B,512]. [TODO-07]
         # text_projection is [in,out]; do NOT transpose it.
-        raise NotImplementedError("TODO-07 Step 6")
+        output = pooled @ self.projection
 
         # Step 7: Sum squared features, then take sqrt for row lengths; [B,1]. (provided)
         squared = output * output
