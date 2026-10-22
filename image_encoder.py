@@ -182,7 +182,7 @@ class ImageEncoder:
 
         # Step 2: Project each patch to 768 features; [B,49,768]. [TODO-05]
         # The original patch convolution has no bias and uses [out,in] weights.
-        raise NotImplementedError("TODO-05 Step 2")
+        patches = patches @ self.patch_weight.T
 
         # Step 3: Repeat the CLS token for every image; [1,1,768] -> [B,1,768]. (provided)
         cls = np.tile(self.cls, (images.shape[0], 1, 1))
