@@ -59,7 +59,8 @@ class CLIP:
             shifted = direction - row_max
 
             # Step 6: Exponentiate, then sum over candidates in each row; [B]. [TODO-09]
-            raise NotImplementedError("TODO-09 Step 6")
+            exponentials = np.exp(shifted)
+            sums = exponentials.sum(axis=1)
 
             # Step 7: Use standard-library log(sum) minus the correct-pair logit. [TODO-09]
             # -log(p_correct) = log(sum(exp(shifted))) - shifted[i,i].
