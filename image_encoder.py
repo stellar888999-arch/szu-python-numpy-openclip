@@ -131,7 +131,7 @@ class TransformerBlock:
         normalized = self.norm1(x)
 
         # Step 2: Run attention with the supplied causal settings. [TODO-04]
-        raise NotImplementedError("TODO-04 Step 2")
+        attended = self.attention(normalized, causal=causal)
 
         # Step 3: Add the attention output to the original input (first residual). [TODO-04]
         raise NotImplementedError("TODO-04 Step 3")
