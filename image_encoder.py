@@ -128,7 +128,7 @@ class TransformerBlock:
     def __call__(self, x, causal=False):
         """TODO-04: Connect attention, MLP and residual paths; [B,L,D]."""
         # Step 1: Normalize features before attention; [B,L,D]. [TODO-04]
-        raise NotImplementedError("TODO-04 Step 1")
+        normalized = self.norm1(x)
 
         # Step 2: Run attention with the supplied causal settings. [TODO-04]
         raise NotImplementedError("TODO-04 Step 2")
