@@ -149,7 +149,7 @@ class TransformerBlock:
         hidden = hidden @ self.fc2_weight.T + self.fc2_bias
 
         # Step 8: Add the MLP output to x (second residual); [B,L,D]. [TODO-04]
-        raise NotImplementedError("TODO-04 Step 8")
+        return x + hidden
 
 class ImageEncoder:
     def __init__(self, weights):
