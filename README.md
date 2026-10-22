@@ -2,7 +2,7 @@
 
 GitHub 仓库：[stellar888999-arch/szu-python-numpy-openclip](https://github.com/stellar888999-arch/szu-python-numpy-openclip)。
 
-深圳大学《Python程序设计》课程大项目。报告人：黄锐涵，学号：2025681092，专业：人工智能（IEEE荣誉班）。
+深圳大学《Python程序设计》课程大项目。
 
 在课程学生框架上，使用基础 NumPy 运算完成实际微调 OpenCLIP ViT-B-32 的图像与文本 Transformer 推理，支持文字检索图片、图片检索 caption，以及对称 CLIP 对比损失计算。9 道练习的 **45 处步骤填空均已完成，每处有单独的 Git 提交**。
 
