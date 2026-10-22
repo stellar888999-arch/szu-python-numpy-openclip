@@ -90,7 +90,7 @@ class MultiHeadAttention:
         attended = attended.transpose(0, 2, 1, 3)
 
         # Step 13: Join H heads back into D features; [B,L,H,64] -> [B,L,D]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 13")
+        attended = attended.reshape(x.shape[0], x.shape[1], self.width)
 
         # Step 14: Apply the output linear projection; [B,L,D]. [TODO-03]
         raise NotImplementedError("TODO-03 Step 14")
