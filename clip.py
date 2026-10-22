@@ -48,7 +48,7 @@ class CLIP:
         scale = np.exp(self.weights['logit_scale'])
 
         # Step 3: Multiply cosine scores by this scale to obtain logits; [B,B]. [TODO-09]
-        raise NotImplementedError("TODO-09 Step 3")
+        logits = similarities * scale
 
         # Step 4: Process both retrieval directions (loop scaffold provided).
         # For either direction, row i's correct candidate is column i.
