@@ -1,0 +1,2338 @@
+{
+  "created_at_utc": "2026-10-22T03:12:58.543321+00:00",
+  "code_revision_before_evaluation_commit": "131cae97840609b7bf69ce019fac2a498908cc63",
+  "source_sha256": {
+    "evaluate.py": "dff83498d7322e30042ccdc16f42c9312623d94623fc959326d34f2aa47ead84",
+    "image_encoder.py": "e87793a4ef68a4cc6c4959aba13d0bc644d51fa553acdf58ba7db966d5706ffa",
+    "text_encoder.py": "2ac1dffc5114b7e48d159ddc4a001dc705daec6d87b5e4f663f6f6525d187a8b",
+    "clip.py": "ccfe9ed1e51724391403a7a22145639ca069888b1b6544efcece96464df27932",
+    "preprocess_image.py": "b22be1e08e1eefba7a60be1c61ecf343fb8291da2188a455159833bb7a50ae36",
+    "preprocess_text.py": "79245a04b6b04c1944a02d7bd7dffd748090024cb72fccf7329772f2394bd619",
+    "openclip.npz": "462e438871d75a33e1d98ad7c02101d1e6b31476214167fc79747f4030a964bd",
+    "demo_data/cases.json": "3be86b3d3c19dd907699313ebbd74c67706c7f52be74849f5c761896bf2be5af"
+  },
+  "protocol": {
+    "gallery_size": 10,
+    "queries_per_direction_per_variant": 10,
+    "positive_definition": "The image and text with the same source article_id.",
+    "tie_break": "Descending cosine score; original gallery order for exact ties.",
+    "selection": "Fine-tuned full-pool Top-1 examples; default test recomputes all ten pairs with NumPy",
+    "limitations": [
+      "Ten curated fine-tuned-model successes; not an independent or random test set.",
+      "Training overlap is unknown; no held-out generalization claim is supported.",
+      "R@10 is always 100% with ten candidates and one guaranteed positive.",
+      "Text ablations reuse the same curated pairs, rather than adding new samples.",
+      "Only exact source pairs are positives; other semantically valid matches are not annotated.",
+      "Full 20000-image gallery assets and teacher gallery features are absent locally."
+    ],
+    "random_ranking_expected": {
+      "recall_at_1": 0.1,
+      "recall_at_5": 0.5,
+      "recall_at_10": 1.0,
+      "mrr": 0.2928968253968254
+    }
+  },
+  "gallery": [
+    {
+      "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+      "image": "images/n24_01dd13ff-83c5-58ce-a321-018c6ae986e5.jpg",
+      "caption": "Naomi Watts at home with “Swing,” a 2011 work in graphite and ink on paper by Alison Simmons, left, and “Tumbling Boy” by Scott Avett.",
+      "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+      "text": "Naomi Watts at home with “Swing,” a 2011 work in graphite and ink on paper by Alison Simmons, left, and “Tumbling Boy” by Scott Avett. For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+      "url": "https://www.nytimes.com/2018/10/04/arts/design/naomi-watts-show-us-your-wall.html",
+      "image_url": "https://static01.nyt.com/images/2018/10/05/arts/05showwall1/05showwall1-facebookJumbo.jpg?year=2018&h=550&w=1050&s=b999dbd233a07f2043f3595b60e10090e0f6062b3beb147140e8bce449d2eceb&k=ZQJBKqZ0VN",
+      "topic": "arts_culture",
+      "full_gallery_index": 4
+    },
+    {
+      "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+      "image": "images/n24_0001e992-dc11-5150-88f8-950f63d314c1.jpg",
+      "caption": "At Island Pops, soursop and rum raisin ice creams are served beneath a sorbet of sorrel, the flowers steeped with cinnamon and cloves — a memory of a Caribbean Christmas.",
+      "headline": "Celebrating America, Scoop by Frosty Scoop",
+      "text": "At Island Pops, soursop and rum raisin ice creams are served beneath a sorbet of sorrel, the flowers steeped with cinnamon and cloves — a memory of a Caribbean Christmas. Celebrating America, Scoop by Frosty Scoop",
+      "url": "https://www.nytimes.com/2019/07/02/dining/ice-cream-shops.html",
+      "image_url": "https://static01.nyt.com/images/2019/07/03/dining/02icecream11/02icecream11-facebookJumbo-v2.jpg?year=2019&h=550&w=1050&s=55379d359228f4fcb4043b0be46f70f35f461d489c10194311edbd2eff9f7106&k=ZQJBKqZ0VN",
+      "topic": "food",
+      "full_gallery_index": 3000
+    },
+    {
+      "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+      "image": "images/n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11.jpg",
+      "caption": "Mary Todd Lincoln, around 1863.",
+      "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+      "text": "Mary Todd Lincoln, around 1863. Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+      "url": "https://www.nytimes.com/2016/07/09/health/mary-todd-lincoln-anemia-vitamin-b12.html",
+      "image_url": "https://static01.nyt.com/images/2016/07/08/science/12MARYTODD/12MARYTODD-facebookJumbo.jpg?year=2016&h=549&w=1050&s=f7ecd5c2ac99a0cbae8d6328fe3a0661cb2ded96e67f05b4322d52723b4ae671&k=ZQJBKqZ0VN",
+      "topic": "health_science",
+      "full_gallery_index": 5005
+    },
+    {
+      "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+      "image": "images/n24_004e0475-5158-5a31-b045-b22dd52f5fbd.jpg",
+      "caption": "Hatch, a modern maternity shop on Bleecker Street.",
+      "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+      "text": "Hatch, a modern maternity shop on Bleecker Street. Millennial Moms-to-Be Don't Hide the Bump",
+      "url": "https://www.nytimes.com/2018/01/31/fashion/maternity-fashion-millennial-pregnancy-hatch.html",
+      "image_url": "https://static01.nyt.com/images/2018/02/01/fashion/25critic1/25critic1-facebookJumbo.jpg?year=2018&h=550&w=1050&s=a8d86217ebe658b7d6d99ef2869e478030f53205ed619207c230206687b44f9b&k=ZQJBKqZ0VN",
+      "topic": "homes_lifestyle",
+      "full_gallery_index": 8000
+    },
+    {
+      "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+      "image": "images/n24_0765c4df-9090-5263-89d6-609b7c035f9d.jpg",
+      "caption": "Migratory dunlins flying over a field flooded as part of the Nature Conservancy’s BirdReturns program.",
+      "headline": "Using the Airbnb Model to Protect the Environment",
+      "text": "Migratory dunlins flying over a field flooded as part of the Nature Conservancy’s BirdReturns program. Using the Airbnb Model to Protect the Environment",
+      "url": "https://www.nytimes.com/2017/12/29/business/economy/airbnb-protect-environment.html",
+      "image_url": "https://static01.nyt.com/images/2017/12/31/business/31VIEW1/merlin_131241515_fac54f67-d9a6-4e32-90fd-2081131d3671-facebookJumbo.jpg?year=2017&h=549&w=1050&s=c3d14155d4e1cbe9c7d199e93ed7da5274cdb54131c406864ac15139ab924287&k=ZQJBKqZ0VN",
+      "topic": "society_economy",
+      "full_gallery_index": 10028
+    },
+    {
+      "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+      "image": "images/n24_0008f3ae-3f53-53e7-8439-163c0024c186.jpg",
+      "caption": "Alex Mather, left, and Adam Hansmann, co-founders of the subscription-based sports news website, The Athletic, pose for a portrait in their headquarters in San Francisco in 2017.",
+      "headline": "The Athletic Lays Off 8 Percent of Staff",
+      "text": "Alex Mather, left, and Adam Hansmann, co-founders of the subscription-based sports news website, The Athletic, pose for a portrait in their headquarters in San Francisco in 2017. The Athletic Lays Off 8 Percent of Staff",
+      "url": "https://www.nytimes.com/2020/06/05/sports/the-athletic-layoffs.html",
+      "image_url": "https://static01.nyt.com/images/2020/06/05/sports/05athletic-layoffs-1/05athletic-layoffs-1-facebookJumbo.jpg?year=2020&h=549&w=1050&s=7c4d2a1c454b7309d2d0f54316d93d9bb356bbfdc09df900ff31fc42c82be19f&k=ZQJBKqZ0VN",
+      "topic": "sports",
+      "full_gallery_index": 13002
+    },
+    {
+      "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+      "image": "images/n24_013f8125-c120-525a-89c1-e12d6ae07bc6.jpg",
+      "caption": "According to RM Auctions' presale estimate, this 1948 Tucker 48 could sell for as much as $1.6 million.",
+      "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+      "text": "According to RM Auctions' presale estimate, this 1948 Tucker 48 could sell for as much as $1.6 million. Weekend Auto Calendar: Pebble, Pebble Everywhere",
+      "url": "https://www.nytimes.com/2014/08/16/automobiles/weekend-auto-calendar-pebble-pebble-everywhere.html",
+      "image_url": "https://static01.nyt.com/images/2014/08/16/automobiles/16WEEKEND-image/16WEEKEND-image-articleLarge.png?year=2014&h=438&w=600&s=4feee93ea74ff6a67ee72efe461f62d849aeccef36dc1c925d03030068037a8c&k=ZQJBKqZ0VN&tw=1",
+      "topic": "technology_transport",
+      "full_gallery_index": 15008
+    },
+    {
+      "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+      "image": "images/n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg",
+      "caption": "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.",
+      "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+      "text": "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding. In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+      "url": "https://www.nytimes.com/2018/02/16/travel/chengdu-china-budget-affordable-food.html",
+      "image_url": "https://static01.nyt.com/images/2018/02/25/travel/25frugal-chengdu6/18frugal-chengdu6-facebookJumbo.jpg?year=2018&h=550&w=1050&s=b0793303296e0b8c0a197be4c4271de40cdb16a245f37d3e7acf875b44257313&k=ZQJBKqZ0VN",
+      "topic": "travel",
+      "full_gallery_index": 18011
+    },
+    {
+      "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+      "image": "images/n24_020d509f-5f3d-5715-8d16-acafa9d4a034.jpg",
+      "caption": "\"Archers Shooting at a Herm\" is one of the 150 drawings by Michelangelo that will be on display this fall at the Metropolitan Museum of Art.",
+      "headline": "Met Museum Plans Michelangelo Exhibition",
+      "text": "\"Archers Shooting at a Herm\" is one of the 150 drawings by Michelangelo that will be on display this fall at the Metropolitan Museum of Art. Met Museum Plans Michelangelo Exhibition",
+      "url": "https://www.nytimes.com/2017/05/08/arts/design/met-museum-michelangelo-exhibition.html",
+      "image_url": "https://static01.nyt.com/images/2017/05/06/arts/08michelangelo/08michelangelo-facebookJumbo.jpg?year=2017&h=550&w=1050&s=746848a951ccc2ec2d728cd9c74502e4b5416c771e39cfb8602dfde172414cee&k=ZQJBKqZ0VN",
+      "topic": "arts_culture",
+      "full_gallery_index": 5
+    },
+    {
+      "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+      "image": "images/n24_03abf0c4-9202-55fc-abf2-2e2f3427b322.jpg",
+      "caption": "A still from a video shows Lydia Vagts, a painting conservator at the Museum of Fine Arts, Boston, with “Houses at Auvers” by van Gogh.",
+      "headline": "Preserving the Past for Museum Visitors of the Future",
+      "text": "A still from a video shows Lydia Vagts, a painting conservator at the Museum of Fine Arts, Boston, with “Houses at Auvers” by van Gogh. Preserving the Past for Museum Visitors of the Future",
+      "url": "https://www.nytimes.com/2019/10/23/arts/design/museum-conservators-public.html",
+      "image_url": "https://static01.nyt.com/images/2019/10/27/multimedia/27sp-conserve-mfa/27sp-conserve-mfa-facebookJumbo.jpg?year=2019&h=550&w=1050&s=8dd491a14590709c2eef3fdcd7e0448386855dc71905b3ed9bce4f312a34f385&k=ZQJBKqZ0VN",
+      "topic": "arts_culture",
+      "full_gallery_index": 10
+    }
+  ],
+  "timing_seconds": {
+    "load_model": 0.37412480000011783,
+    "encode_all_images": 2.794052400000055,
+    "inference_and_metrics_total": 11.635818499999914
+  },
+  "experiments": [
+    {
+      "text_variant": "caption_and_headline",
+      "texts": [
+        "Naomi Watts at home with “Swing,” a 2011 work in graphite and ink on paper by Alison Simmons, left, and “Tumbling Boy” by Scott Avett. For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+        "At Island Pops, soursop and rum raisin ice creams are served beneath a sorbet of sorrel, the flowers steeped with cinnamon and cloves — a memory of a Caribbean Christmas. Celebrating America, Scoop by Frosty Scoop",
+        "Mary Todd Lincoln, around 1863. Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+        "Hatch, a modern maternity shop on Bleecker Street. Millennial Moms-to-Be Don't Hide the Bump",
+        "Migratory dunlins flying over a field flooded as part of the Nature Conservancy’s BirdReturns program. Using the Airbnb Model to Protect the Environment",
+        "Alex Mather, left, and Adam Hansmann, co-founders of the subscription-based sports news website, The Athletic, pose for a portrait in their headquarters in San Francisco in 2017. The Athletic Lays Off 8 Percent of Staff",
+        "According to RM Auctions' presale estimate, this 1948 Tucker 48 could sell for as much as $1.6 million. Weekend Auto Calendar: Pebble, Pebble Everywhere",
+        "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding. In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+        "\"Archers Shooting at a Herm\" is one of the 150 drawings by Michelangelo that will be on display this fall at the Metropolitan Museum of Art. Met Museum Plans Michelangelo Exhibition",
+        "A still from a video shows Lydia Vagts, a painting conservator at the Museum of Fine Arts, Boston, with “Houses at Auvers” by van Gogh. Preserving the Past for Museum Visitors of the Future"
+      ],
+      "text_encoding_and_scoring_seconds": 2.792351300000064,
+      "image_by_text_cosine_matrix": [
+        [
+          0.7769127488136292,
+          0.5519207715988159,
+          0.5833296775817871,
+          0.6370419859886169,
+          0.5495268106460571,
+          0.5851045846939087,
+          0.5193212032318115,
+          0.5485165119171143,
+          0.6449443101882935,
+          0.6760563850402832
+        ],
+        [
+          0.5458199977874756,
+          0.7937791347503662,
+          0.5258328914642334,
+          0.5419567823410034,
+          0.5088236331939697,
+          0.48284679651260376,
+          0.55170738697052,
+          0.5769566297531128,
+          0.5300145149230957,
+          0.5237159729003906
+        ],
+        [
+          0.5797125697135925,
+          0.5756233334541321,
+          0.7799066305160522,
+          0.5263788104057312,
+          0.44784048199653625,
+          0.46493110060691833,
+          0.5269578099250793,
+          0.5292786359786987,
+          0.5340394973754883,
+          0.6187484860420227
+        ],
+        [
+          0.6019165515899658,
+          0.5925168991088867,
+          0.4824818968772888,
+          0.7432070970535278,
+          0.4857633113861084,
+          0.5702725052833557,
+          0.5397709608078003,
+          0.549980878829956,
+          0.5632978081703186,
+          0.5645595788955688
+        ],
+        [
+          0.5044589042663574,
+          0.5611251592636108,
+          0.513780415058136,
+          0.4963090717792511,
+          0.7797074317932129,
+          0.5269801616668701,
+          0.568602442741394,
+          0.6238057613372803,
+          0.5950744152069092,
+          0.563518762588501
+        ],
+        [
+          0.5435531139373779,
+          0.49414166808128357,
+          0.4215550422668457,
+          0.5551796555519104,
+          0.49660006165504456,
+          0.7936142086982727,
+          0.5012317299842834,
+          0.4794406294822693,
+          0.5157759189605713,
+          0.5125360488891602
+        ],
+        [
+          0.5490044951438904,
+          0.6070177555084229,
+          0.5638511180877686,
+          0.5453308820724487,
+          0.5416970252990723,
+          0.5513811707496643,
+          0.7898821830749512,
+          0.5703501105308533,
+          0.5431737899780273,
+          0.5495705604553223
+        ],
+        [
+          0.5536486506462097,
+          0.5866823196411133,
+          0.5389134883880615,
+          0.5130987167358398,
+          0.5331125259399414,
+          0.49485036730766296,
+          0.5161520838737488,
+          0.8118860125541687,
+          0.5478581190109253,
+          0.5820440053939819
+        ],
+        [
+          0.5887812376022339,
+          0.5278133153915405,
+          0.5588052272796631,
+          0.4981508255004883,
+          0.5763964056968689,
+          0.5042599439620972,
+          0.519390344619751,
+          0.4921236038208008,
+          0.7778441905975342,
+          0.623900830745697
+        ],
+        [
+          0.6603348851203918,
+          0.5388692021369934,
+          0.5671727657318115,
+          0.5295596122741699,
+          0.56796795129776,
+          0.5233978033065796,
+          0.5438963174819946,
+          0.5780919194221497,
+          0.6789443492889404,
+          0.775146484375
+        ]
+      ],
+      "image_to_text": {
+        "direction": "image_to_text",
+        "metrics": {
+          "queries": 10,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr": 1.0,
+          "mean_rank": 1,
+          "median_rank": 1.0,
+          "mean_positive_minus_best_negative": 0.16726773977279663
+        },
+        "details": [
+          {
+            "query_index": 0,
+            "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+            "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+            "positive_rank": 1,
+            "positive_score": 0.7769127488136292,
+            "positive_minus_best_negative": 0.10085636377334595,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.7769127488136292,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6760563850402832,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.6449443101882935,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 1,
+            "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+            "headline": "Celebrating America, Scoop by Frosty Scoop",
+            "positive_rank": 1,
+            "positive_score": 0.7937791347503662,
+            "positive_minus_best_negative": 0.21682250499725342,
+            "top3": [
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.7937791347503662,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.5769566297531128,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.55170738697052,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 2,
+            "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+            "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+            "positive_rank": 1,
+            "positive_score": 0.7799066305160522,
+            "positive_minus_best_negative": 0.16115814447402954,
+            "top3": [
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.7799066305160522,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6187484860420227,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5797125697135925,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 3,
+            "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+            "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+            "positive_rank": 1,
+            "positive_score": 0.7432070970535278,
+            "positive_minus_best_negative": 0.141290545463562,
+            "top3": [
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.7432070970535278,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6019165515899658,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.5925168991088867,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 4,
+            "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+            "headline": "Using the Airbnb Model to Protect the Environment",
+            "positive_rank": 1,
+            "positive_score": 0.7797074317932129,
+            "positive_minus_best_negative": 0.15590167045593262,
+            "top3": [
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.7797074317932129,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.6238057613372803,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.5950744152069092,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 5,
+            "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+            "headline": "The Athletic Lays Off 8 Percent of Staff",
+            "positive_rank": 1,
+            "positive_score": 0.7936142086982727,
+            "positive_minus_best_negative": 0.2384345531463623,
+            "top3": [
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.7936142086982727,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5551796555519104,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5435531139373779,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 6,
+            "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+            "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+            "positive_rank": 1,
+            "positive_score": 0.7898821830749512,
+            "positive_minus_best_negative": 0.18286442756652832,
+            "top3": [
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.7898821830749512,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.6070177555084229,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.5703501105308533,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 7,
+            "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+            "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+            "positive_rank": 1,
+            "positive_score": 0.8118860125541687,
+            "positive_minus_best_negative": 0.22520369291305542,
+            "top3": [
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.8118860125541687,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.5866823196411133,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5820440053939819,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 8,
+            "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+            "headline": "Met Museum Plans Michelangelo Exhibition",
+            "positive_rank": 1,
+            "positive_score": 0.7778441905975342,
+            "positive_minus_best_negative": 0.15394335985183716,
+            "top3": [
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.7778441905975342,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.623900830745697,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5887812376022339,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 9,
+            "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+            "headline": "Preserving the Past for Museum Visitors of the Future",
+            "positive_rank": 1,
+            "positive_score": 0.775146484375,
+            "positive_minus_best_negative": 0.09620213508605957,
+            "top3": [
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.775146484375,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.6789443492889404,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6603348851203918,
+                "is_positive": false
+              }
+            ]
+          }
+        ]
+      },
+      "text_to_image": {
+        "direction": "text_to_image",
+        "metrics": {
+          "queries": 10,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr": 1.0,
+          "mean_rank": 1,
+          "median_rank": 1.0,
+          "mean_positive_minus_best_negative": 0.1625251889228821
+        },
+        "details": [
+          {
+            "query_index": 0,
+            "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+            "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+            "positive_rank": 1,
+            "positive_score": 0.7769127488136292,
+            "positive_minus_best_negative": 0.1165778636932373,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.7769127488136292,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6603348851203918,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.6019165515899658,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 1,
+            "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+            "headline": "Celebrating America, Scoop by Frosty Scoop",
+            "positive_rank": 1,
+            "positive_score": 0.7937791347503662,
+            "positive_minus_best_negative": 0.18676137924194336,
+            "top3": [
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.7937791347503662,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.6070177555084229,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5925168991088867,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 2,
+            "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+            "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+            "positive_rank": 1,
+            "positive_score": 0.7799066305160522,
+            "positive_minus_best_negative": 0.19657695293426514,
+            "top3": [
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.7799066305160522,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5833296775817871,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5671727657318115,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 3,
+            "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+            "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+            "positive_rank": 1,
+            "positive_score": 0.7432070970535278,
+            "positive_minus_best_negative": 0.10616511106491089,
+            "top3": [
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.7432070970535278,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6370419859886169,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.5551796555519104,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 4,
+            "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+            "headline": "Using the Airbnb Model to Protect the Environment",
+            "positive_rank": 1,
+            "positive_score": 0.7797074317932129,
+            "positive_minus_best_negative": 0.203311026096344,
+            "top3": [
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.7797074317932129,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.5763964056968689,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.56796795129776,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 5,
+            "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+            "headline": "The Athletic Lays Off 8 Percent of Staff",
+            "positive_rank": 1,
+            "positive_score": 0.7936142086982727,
+            "positive_minus_best_negative": 0.208509624004364,
+            "top3": [
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.7936142086982727,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5851045846939087,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5702725052833557,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 6,
+            "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+            "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+            "positive_rank": 1,
+            "positive_score": 0.7898821830749512,
+            "positive_minus_best_negative": 0.22127974033355713,
+            "top3": [
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.7898821830749512,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.568602442741394,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.55170738697052,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 7,
+            "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+            "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+            "positive_rank": 1,
+            "positive_score": 0.8118860125541687,
+            "positive_minus_best_negative": 0.18808025121688843,
+            "top3": [
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.8118860125541687,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.6238057613372803,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5780919194221497,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 8,
+            "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+            "headline": "Met Museum Plans Michelangelo Exhibition",
+            "positive_rank": 1,
+            "positive_score": 0.7778441905975342,
+            "positive_minus_best_negative": 0.09889984130859375,
+            "top3": [
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.7778441905975342,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6789443492889404,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6449443101882935,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 9,
+            "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+            "headline": "Preserving the Past for Museum Visitors of the Future",
+            "positive_rank": 1,
+            "positive_score": 0.775146484375,
+            "positive_minus_best_negative": 0.0990900993347168,
+            "top3": [
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.775146484375,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6760563850402832,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.623900830745697,
+                "is_positive": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text_variant": "caption_only",
+      "texts": [
+        "Naomi Watts at home with “Swing,” a 2011 work in graphite and ink on paper by Alison Simmons, left, and “Tumbling Boy” by Scott Avett.",
+        "At Island Pops, soursop and rum raisin ice creams are served beneath a sorbet of sorrel, the flowers steeped with cinnamon and cloves — a memory of a Caribbean Christmas.",
+        "Mary Todd Lincoln, around 1863.",
+        "Hatch, a modern maternity shop on Bleecker Street.",
+        "Migratory dunlins flying over a field flooded as part of the Nature Conservancy’s BirdReturns program.",
+        "Alex Mather, left, and Adam Hansmann, co-founders of the subscription-based sports news website, The Athletic, pose for a portrait in their headquarters in San Francisco in 2017.",
+        "According to RM Auctions' presale estimate, this 1948 Tucker 48 could sell for as much as $1.6 million.",
+        "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.",
+        "\"Archers Shooting at a Herm\" is one of the 150 drawings by Michelangelo that will be on display this fall at the Metropolitan Museum of Art.",
+        "A still from a video shows Lydia Vagts, a painting conservator at the Museum of Fine Arts, Boston, with “Houses at Auvers” by van Gogh."
+      ],
+      "text_encoding_and_scoring_seconds": 2.861192000000301,
+      "image_by_text_cosine_matrix": [
+        [
+          0.7734634876251221,
+          0.550883412361145,
+          0.5753718018531799,
+          0.6142356395721436,
+          0.5214688181877136,
+          0.5851719975471497,
+          0.5103914141654968,
+          0.5368801355361938,
+          0.6384786367416382,
+          0.6741660833358765
+        ],
+        [
+          0.5439077615737915,
+          0.7921488285064697,
+          0.5106323957443237,
+          0.520021915435791,
+          0.4904685616493225,
+          0.48480793833732605,
+          0.5428012013435364,
+          0.5669102668762207,
+          0.5225075483322144,
+          0.5240867137908936
+        ],
+        [
+          0.5787238478660583,
+          0.5736990571022034,
+          0.7732300758361816,
+          0.5124250650405884,
+          0.4298347234725952,
+          0.46362894773483276,
+          0.5219275951385498,
+          0.5240961909294128,
+          0.5286865830421448,
+          0.6170244216918945
+        ],
+        [
+          0.5944321751594543,
+          0.5888583660125732,
+          0.47167348861694336,
+          0.7341699600219727,
+          0.45687925815582275,
+          0.5700528621673584,
+          0.5336143970489502,
+          0.5428918600082397,
+          0.5557608604431152,
+          0.5662209987640381
+        ],
+        [
+          0.5075243711471558,
+          0.5584855079650879,
+          0.5054320693016052,
+          0.4759487509727478,
+          0.771391749382019,
+          0.5224609971046448,
+          0.5562095046043396,
+          0.6142561435699463,
+          0.5853827595710754,
+          0.5615172386169434
+        ],
+        [
+          0.5467066168785095,
+          0.4912109971046448,
+          0.4151102900505066,
+          0.535079836845398,
+          0.46081602573394775,
+          0.7968811988830566,
+          0.49491769075393677,
+          0.46993276476860046,
+          0.5069047808647156,
+          0.5109589099884033
+        ],
+        [
+          0.5551613569259644,
+          0.6047980785369873,
+          0.5469483137130737,
+          0.5316803455352783,
+          0.5221830010414124,
+          0.5511091947555542,
+          0.7785955667495728,
+          0.5634708404541016,
+          0.5351628065109253,
+          0.5494040250778198
+        ],
+        [
+          0.5597440004348755,
+          0.5852545499801636,
+          0.5293037295341492,
+          0.4967477321624756,
+          0.5102846622467041,
+          0.49322453141212463,
+          0.5078575015068054,
+          0.8053280115127563,
+          0.53859543800354,
+          0.580479621887207
+        ],
+        [
+          0.589195728302002,
+          0.5254166126251221,
+          0.5524506568908691,
+          0.48751169443130493,
+          0.5639214515686035,
+          0.5041837692260742,
+          0.5167529582977295,
+          0.48835453391075134,
+          0.7795174717903137,
+          0.6226072907447815
+        ],
+        [
+          0.6598607301712036,
+          0.5371732115745544,
+          0.5627763271331787,
+          0.50943523645401,
+          0.5456048250198364,
+          0.5239723920822144,
+          0.5343681573867798,
+          0.5671776533126831,
+          0.6728144884109497,
+          0.7736286520957947
+        ]
+      ],
+      "image_to_text": {
+        "direction": "image_to_text",
+        "metrics": {
+          "queries": 10,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr": 1.0,
+          "mean_rank": 1,
+          "median_rank": 1.0,
+          "mean_positive_minus_best_negative": 0.16793848872184752
+        },
+        "details": [
+          {
+            "query_index": 0,
+            "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+            "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+            "positive_rank": 1,
+            "positive_score": 0.7734634876251221,
+            "positive_minus_best_negative": 0.0992974042892456,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.7734634876251221,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6741660833358765,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.6384786367416382,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 1,
+            "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+            "headline": "Celebrating America, Scoop by Frosty Scoop",
+            "positive_rank": 1,
+            "positive_score": 0.7921488285064697,
+            "positive_minus_best_negative": 0.22523856163024902,
+            "top3": [
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.7921488285064697,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.5669102668762207,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5439077615737915,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 2,
+            "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+            "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+            "positive_rank": 1,
+            "positive_score": 0.7732300758361816,
+            "positive_minus_best_negative": 0.1562056541442871,
+            "top3": [
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.7732300758361816,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6170244216918945,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5787238478660583,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 3,
+            "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+            "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+            "positive_rank": 1,
+            "positive_score": 0.7341699600219727,
+            "positive_minus_best_negative": 0.1397377848625183,
+            "top3": [
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.7341699600219727,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5944321751594543,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.5888583660125732,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 4,
+            "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+            "headline": "Using the Airbnb Model to Protect the Environment",
+            "positive_rank": 1,
+            "positive_score": 0.771391749382019,
+            "positive_minus_best_negative": 0.15713560581207275,
+            "top3": [
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.771391749382019,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.6142561435699463,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.5853827595710754,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 5,
+            "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+            "headline": "The Athletic Lays Off 8 Percent of Staff",
+            "positive_rank": 1,
+            "positive_score": 0.7968811988830566,
+            "positive_minus_best_negative": 0.2501745820045471,
+            "top3": [
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.7968811988830566,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5467066168785095,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.535079836845398,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 6,
+            "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+            "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+            "positive_rank": 1,
+            "positive_score": 0.7785955667495728,
+            "positive_minus_best_negative": 0.17379748821258545,
+            "top3": [
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.7785955667495728,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.6047980785369873,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.5634708404541016,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 7,
+            "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+            "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+            "positive_rank": 1,
+            "positive_score": 0.8053280115127563,
+            "positive_minus_best_negative": 0.22007346153259277,
+            "top3": [
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.8053280115127563,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.5852545499801636,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.580479621887207,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 8,
+            "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+            "headline": "Met Museum Plans Michelangelo Exhibition",
+            "positive_rank": 1,
+            "positive_score": 0.7795174717903137,
+            "positive_minus_best_negative": 0.15691018104553223,
+            "top3": [
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.7795174717903137,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6226072907447815,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.589195728302002,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 9,
+            "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+            "headline": "Preserving the Past for Museum Visitors of the Future",
+            "positive_rank": 1,
+            "positive_score": 0.7736286520957947,
+            "positive_minus_best_negative": 0.10081416368484497,
+            "top3": [
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.7736286520957947,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.6728144884109497,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6598607301712036,
+                "is_positive": false
+              }
+            ]
+          }
+        ]
+      },
+      "text_to_image": {
+        "direction": "text_to_image",
+        "metrics": {
+          "queries": 10,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr": 1.0,
+          "mean_rank": 1,
+          "median_rank": 1.0,
+          "mean_positive_minus_best_negative": 0.16575490832328796
+        },
+        "details": [
+          {
+            "query_index": 0,
+            "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+            "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+            "positive_rank": 1,
+            "positive_score": 0.7734634876251221,
+            "positive_minus_best_negative": 0.11360275745391846,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.7734634876251221,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6598607301712036,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5944321751594543,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 1,
+            "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+            "headline": "Celebrating America, Scoop by Frosty Scoop",
+            "positive_rank": 1,
+            "positive_score": 0.7921488285064697,
+            "positive_minus_best_negative": 0.18735074996948242,
+            "top3": [
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.7921488285064697,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.6047980785369873,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5888583660125732,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 2,
+            "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+            "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+            "positive_rank": 1,
+            "positive_score": 0.7732300758361816,
+            "positive_minus_best_negative": 0.1978582739830017,
+            "top3": [
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.7732300758361816,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5753718018531799,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5627763271331787,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 3,
+            "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+            "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+            "positive_rank": 1,
+            "positive_score": 0.7341699600219727,
+            "positive_minus_best_negative": 0.1199343204498291,
+            "top3": [
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.7341699600219727,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6142356395721436,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.535079836845398,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 4,
+            "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+            "headline": "Using the Airbnb Model to Protect the Environment",
+            "positive_rank": 1,
+            "positive_score": 0.771391749382019,
+            "positive_minus_best_negative": 0.20747029781341553,
+            "top3": [
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.771391749382019,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.5639214515686035,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5456048250198364,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 5,
+            "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+            "headline": "The Athletic Lays Off 8 Percent of Staff",
+            "positive_rank": 1,
+            "positive_score": 0.7968811988830566,
+            "positive_minus_best_negative": 0.21170920133590698,
+            "top3": [
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.7968811988830566,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5851719975471497,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5700528621673584,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 6,
+            "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+            "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+            "positive_rank": 1,
+            "positive_score": 0.7785955667495728,
+            "positive_minus_best_negative": 0.22238606214523315,
+            "top3": [
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.7785955667495728,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.5562095046043396,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.5428012013435364,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 7,
+            "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+            "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+            "positive_rank": 1,
+            "positive_score": 0.8053280115127563,
+            "positive_minus_best_negative": 0.19107186794281006,
+            "top3": [
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.8053280115127563,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.6142561435699463,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5671776533126831,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 8,
+            "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+            "headline": "Met Museum Plans Michelangelo Exhibition",
+            "positive_rank": 1,
+            "positive_score": 0.7795174717903137,
+            "positive_minus_best_negative": 0.10670298337936401,
+            "top3": [
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.7795174717903137,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6728144884109497,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6384786367416382,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 9,
+            "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+            "headline": "Preserving the Past for Museum Visitors of the Future",
+            "positive_rank": 1,
+            "positive_score": 0.7736286520957947,
+            "positive_minus_best_negative": 0.09946256875991821,
+            "top3": [
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.7736286520957947,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6741660833358765,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.6226072907447815,
+                "is_positive": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text_variant": "headline_only",
+      "texts": [
+        "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+        "Celebrating America, Scoop by Frosty Scoop",
+        "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+        "Millennial Moms-to-Be Don't Hide the Bump",
+        "Using the Airbnb Model to Protect the Environment",
+        "The Athletic Lays Off 8 Percent of Staff",
+        "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+        "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+        "Met Museum Plans Michelangelo Exhibition",
+        "Preserving the Past for Museum Visitors of the Future"
+      ],
+      "text_encoding_and_scoring_seconds": 2.8128544000001057,
+      "image_by_text_cosine_matrix": [
+        [
+          0.7304271459579468,
+          0.5490728616714478,
+          0.5895058512687683,
+          0.6419879794120789,
+          0.5834068655967712,
+          0.564895510673523,
+          0.5145677328109741,
+          0.565616250038147,
+          0.6214644312858582,
+          0.6652843952178955
+        ],
+        [
+          0.5793603658676147,
+          0.7074459195137024,
+          0.5668395757675171,
+          0.5623949766159058,
+          0.5317156910896301,
+          0.5281398296356201,
+          0.5612795352935791,
+          0.6070044040679932,
+          0.5097064971923828,
+          0.5147790908813477
+        ],
+        [
+          0.5584540367126465,
+          0.5191617608070374,
+          0.7639768123626709,
+          0.5859107375144958,
+          0.5291746854782104,
+          0.507900595664978,
+          0.5019512176513672,
+          0.529821515083313,
+          0.5436884164810181,
+          0.5493884086608887
+        ],
+        [
+          0.6213165521621704,
+          0.5730607509613037,
+          0.5208286046981812,
+          0.586288571357727,
+          0.6076074838638306,
+          0.6239415407180786,
+          0.5536463260650635,
+          0.5700628757476807,
+          0.5496535301208496,
+          0.6120835542678833
+        ],
+        [
+          0.5407823324203491,
+          0.5801413655281067,
+          0.5445302724838257,
+          0.5627665519714355,
+          0.5866501331329346,
+          0.6312189102172852,
+          0.5772546529769897,
+          0.6101197004318237,
+          0.5280110836029053,
+          0.5452049374580383
+        ],
+        [
+          0.4855525493621826,
+          0.5088353753089905,
+          0.4563044309616089,
+          0.5574673414230347,
+          0.5844582319259644,
+          0.5859373807907104,
+          0.5249559283256531,
+          0.5092340111732483,
+          0.49736103415489197,
+          0.5410446524620056
+        ],
+        [
+          0.5627477765083313,
+          0.6300299167633057,
+          0.6170148849487305,
+          0.5882277488708496,
+          0.5728882551193237,
+          0.6028218269348145,
+          0.6427789926528931,
+          0.5514270067214966,
+          0.5597924590110779,
+          0.6034784913063049
+        ],
+        [
+          0.5584789514541626,
+          0.5607326030731201,
+          0.5609175562858582,
+          0.5496476888656616,
+          0.5809146165847778,
+          0.5608433485031128,
+          0.5432143211364746,
+          0.7058858871459961,
+          0.5258321762084961,
+          0.5475751161575317
+        ],
+        [
+          0.5930540561676025,
+          0.5337404608726501,
+          0.5802285671234131,
+          0.5593950748443604,
+          0.5356611609458923,
+          0.5497903823852539,
+          0.5309644341468811,
+          0.515206515789032,
+          0.7098528742790222,
+          0.6029722690582275
+        ],
+        [
+          0.6430611610412598,
+          0.5611684322357178,
+          0.5935205221176147,
+          0.5845502018928528,
+          0.5887856483459473,
+          0.5790894627571106,
+          0.5475198030471802,
+          0.590764045715332,
+          0.6029123067855835,
+          0.6584861278533936
+        ]
+      ],
+      "image_to_text": {
+        "direction": "image_to_text",
+        "metrics": {
+          "queries": 10,
+          "recall_at_1": 0.8,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr": 0.8533333333333333,
+          "mean_rank": 1.6,
+          "median_rank": 1.0,
+          "mean_positive_minus_best_negative": 0.05229336619377136
+        },
+        "details": [
+          {
+            "query_index": 0,
+            "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+            "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+            "positive_rank": 1,
+            "positive_score": 0.7304271459579468,
+            "positive_minus_best_negative": 0.06514275074005127,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.7304271459579468,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6652843952178955,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.6419879794120789,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 1,
+            "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+            "headline": "Celebrating America, Scoop by Frosty Scoop",
+            "positive_rank": 1,
+            "positive_score": 0.7074459195137024,
+            "positive_minus_best_negative": 0.10044151544570923,
+            "top3": [
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.7074459195137024,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.6070044040679932,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5793603658676147,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 2,
+            "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+            "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+            "positive_rank": 1,
+            "positive_score": 0.7639768123626709,
+            "positive_minus_best_negative": 0.17806607484817505,
+            "top3": [
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.7639768123626709,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5859107375144958,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5584540367126465,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 3,
+            "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+            "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+            "positive_rank": 5,
+            "positive_score": 0.586288571357727,
+            "positive_minus_best_negative": -0.03765296936035156,
+            "top3": [
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.6239415407180786,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6213165521621704,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6120835542678833,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 4,
+            "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+            "headline": "Using the Airbnb Model to Protect the Environment",
+            "positive_rank": 3,
+            "positive_score": 0.5866501331329346,
+            "positive_minus_best_negative": -0.044568777084350586,
+            "top3": [
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.6312189102172852,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.6101197004318237,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.5866501331329346,
+                "is_positive": true
+              }
+            ]
+          },
+          {
+            "query_index": 5,
+            "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+            "headline": "The Athletic Lays Off 8 Percent of Staff",
+            "positive_rank": 1,
+            "positive_score": 0.5859373807907104,
+            "positive_minus_best_negative": 0.0014791488647460938,
+            "top3": [
+              {
+                "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+                "headline": "The Athletic Lays Off 8 Percent of Staff",
+                "score": 0.5859373807907104,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.5844582319259644,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.5574673414230347,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 6,
+            "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+            "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+            "positive_rank": 1,
+            "positive_score": 0.6427789926528931,
+            "positive_minus_best_negative": 0.012749075889587402,
+            "top3": [
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.6427789926528931,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.6300299167633057,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.6170148849487305,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 7,
+            "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+            "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+            "positive_rank": 1,
+            "positive_score": 0.7058858871459961,
+            "positive_minus_best_negative": 0.12497127056121826,
+            "top3": [
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.7058858871459961,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.5809146165847778,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.5609175562858582,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 8,
+            "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+            "headline": "Met Museum Plans Michelangelo Exhibition",
+            "positive_rank": 1,
+            "positive_score": 0.7098528742790222,
+            "positive_minus_best_negative": 0.10688060522079468,
+            "top3": [
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.7098528742790222,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6029722690582275,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.5930540561676025,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 9,
+            "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+            "headline": "Preserving the Past for Museum Visitors of the Future",
+            "positive_rank": 1,
+            "positive_score": 0.6584861278533936,
+            "positive_minus_best_negative": 0.015424966812133789,
+            "top3": [
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6584861278533936,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6430611610412598,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.6029123067855835,
+                "is_positive": false
+              }
+            ]
+          }
+        ]
+      },
+      "text_to_image": {
+        "direction": "text_to_image",
+        "metrics": {
+          "queries": 10,
+          "recall_at_1": 0.6,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr": 0.7416666666666667,
+          "mean_rank": 1.8,
+          "median_rank": 1.0,
+          "mean_positive_minus_best_negative": 0.04326863288879394
+        },
+        "details": [
+          {
+            "query_index": 0,
+            "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+            "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+            "positive_rank": 1,
+            "positive_score": 0.7304271459579468,
+            "positive_minus_best_negative": 0.08736598491668701,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.7304271459579468,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6430611610412598,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.6213165521621704,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 1,
+            "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+            "headline": "Celebrating America, Scoop by Frosty Scoop",
+            "positive_rank": 1,
+            "positive_score": 0.7074459195137024,
+            "positive_minus_best_negative": 0.07741600275039673,
+            "top3": [
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.7074459195137024,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.6300299167633057,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.5801413655281067,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 2,
+            "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+            "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+            "positive_rank": 1,
+            "positive_score": 0.7639768123626709,
+            "positive_minus_best_negative": 0.14696192741394043,
+            "top3": [
+              {
+                "article_id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+                "headline": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+                "score": 0.7639768123626709,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.6170148849487305,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5935205221176147,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 3,
+            "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+            "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+            "positive_rank": 3,
+            "positive_score": 0.586288571357727,
+            "positive_minus_best_negative": -0.05569940805435181,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6419879794120789,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.5882277488708496,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.586288571357727,
+                "is_positive": true
+              }
+            ]
+          },
+          {
+            "query_index": 4,
+            "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+            "headline": "Using the Airbnb Model to Protect the Environment",
+            "positive_rank": 3,
+            "positive_score": 0.5866501331329346,
+            "positive_minus_best_negative": -0.020957350730895996,
+            "top3": [
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.6076074838638306,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.5887856483459473,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.5866501331329346,
+                "is_positive": true
+              }
+            ]
+          },
+          {
+            "query_index": 5,
+            "article_id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+            "headline": "The Athletic Lays Off 8 Percent of Staff",
+            "positive_rank": 4,
+            "positive_score": 0.5859373807907104,
+            "positive_minus_best_negative": -0.04528152942657471,
+            "top3": [
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.6312189102172852,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.6239415407180786,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.6028218269348145,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 6,
+            "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+            "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+            "positive_rank": 1,
+            "positive_score": 0.6427789926528931,
+            "positive_minus_best_negative": 0.06552433967590332,
+            "top3": [
+              {
+                "article_id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+                "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+                "score": 0.6427789926528931,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.5772546529769897,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.5612795352935791,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 7,
+            "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+            "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+            "positive_rank": 1,
+            "positive_score": 0.7058858871459961,
+            "positive_minus_best_negative": 0.09576618671417236,
+            "top3": [
+              {
+                "article_id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+                "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+                "score": 0.7058858871459961,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+                "headline": "Using the Airbnb Model to Protect the Environment",
+                "score": 0.6101197004318237,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+                "headline": "Celebrating America, Scoop by Frosty Scoop",
+                "score": 0.6070044040679932,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 8,
+            "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+            "headline": "Met Museum Plans Michelangelo Exhibition",
+            "positive_rank": 1,
+            "positive_score": 0.7098528742790222,
+            "positive_minus_best_negative": 0.08838844299316406,
+            "top3": [
+              {
+                "article_id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+                "headline": "Met Museum Plans Michelangelo Exhibition",
+                "score": 0.7098528742790222,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6214644312858582,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6029123067855835,
+                "is_positive": false
+              }
+            ]
+          },
+          {
+            "query_index": 9,
+            "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+            "headline": "Preserving the Past for Museum Visitors of the Future",
+            "positive_rank": 2,
+            "positive_score": 0.6584861278533936,
+            "positive_minus_best_negative": -0.006798267364501953,
+            "top3": [
+              {
+                "article_id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+                "headline": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+                "score": 0.6652843952178955,
+                "is_positive": false
+              },
+              {
+                "article_id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+                "headline": "Preserving the Past for Museum Visitors of the Future",
+                "score": 0.6584861278533936,
+                "is_positive": true
+              },
+              {
+                "article_id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+                "headline": "Millennial Moms-to-Be Don't Hide the Bump",
+                "score": 0.6120835542678833,
+                "is_positive": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
