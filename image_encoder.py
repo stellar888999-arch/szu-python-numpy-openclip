@@ -210,7 +210,7 @@ class ImageEncoder:
 
         # Step 5: Normalize CLS, then project into the shared space; [B,512]. [TODO-06]
         # visual.proj is already [in,out], so do NOT transpose it.
-        raise NotImplementedError("TODO-06 Step 5")
+        output = self.post_norm(x) @ self.projection
 
         # Step 6: Sum squared features, then take sqrt for row lengths; [B,1]. [TODO-06]
         raise NotImplementedError("TODO-06 Step 6")
