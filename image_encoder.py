@@ -63,7 +63,7 @@ class MultiHeadAttention:
         k_transposed = k.transpose(0, 1, 3, 2)
 
         # Step 5: Multiply Q by K-transposed and divide by sqrt(64); [B,H,L,L]. [TODO-03]
-        raise NotImplementedError("TODO-03 Step 5")
+        scores = (q @ k_transposed) / math.sqrt(self.head_dim)
 
         # Step 6: This OpenCLIP checkpoint has no text padding-key mask. (provided)
         # Causal attention prevents future PAD tokens from affecting the EOT token.
