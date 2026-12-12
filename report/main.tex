@@ -76,7 +76,7 @@
 \section{Objectives：实验目标}
 本项目以课程提供的实际微调 OpenCLIP ViT-B-32 权重和学生代码框架为基础，使用基础 NumPy 运算补全图像与文本 Transformer 推理过程，实现“根据文字找图片”和“根据图片找 caption”的双向检索。项目不重新训练模型，不使用 PyTorch 或 \code{open_clip} 执行推理；Pillow 仅承担图片读取与预处理。代码仓库位于 \url{https://github.com/stellar888999-arch/szu-python-numpy-openclip}。
 
-实验目标包括：一是完成 9 道练习中的 45 处步骤填空，保持原有类、接口和调用关系；二是掌握图像切块、多头注意力、因果掩码、残差连接和共享向量空间计算；三是通过参考向量比较、8 项数学性质检查和 7 项单元测试验证实现；四是对本地演示图库开展双向排名评估与文本输入消融，客观分析错例与局限；五是提供可复现的源码、运行说明与实验报告。
+实验目标包括：一是完成 9 道练习中的 45 处步骤填空，保持原有类、接口和调用关系；二是掌握图像切块、多头注意力、因果掩码、残差连接和共享向量空间计算；三是通过参考向量比较、8 项数学性质检查和 8 项单元测试验证实现；四是对本地演示图库开展双向排名评估与文本输入消融，客观分析错例与局限；五是提供可复现的源码、运行说明与实验报告。
 
 \paragraph{完成情况摘要。}
 45 处填空均已完成并各自对应一次独立 Git 提交。原始分词结果与参考完全一致；10 张图像与 10 条文本的向量最大绝对误差分别为 \ImageMaxError{} 和 \TextMaxError{}，对称 CLIP 损失为 \MeasuredLoss{}。默认 caption+headline 输入下，当前 10 候选图库的双向 Recall@1 均为 100\%；仅标题输入时，文搜图与图搜文分别为 60\% 和 80\%。这 10 对样本是课程包挑选的成功案例，不能把本结果视为独立测试集或完整数据集的准确率。
@@ -99,7 +99,7 @@ CLIP 的核心是将图像与文字编码到共享空间，用向量相似度进
 \subsection{模型配置、数据范围与实验流程}
 图像分支采用 Vision Transformer 的图像块序列建模方式\cite{vit}。课程提供的 \code{openclip.npz} 保存 151,277,313 个 FP32 参数及原始 BPE merges，元数据声明为 ViT-B-32 微调版本与普通 GELU（erf）激活（表~\ref{tab:config}，OpenCLIP 官方实现仅作结构参考\cite{openclip}）。根目录 \code{data.csv} 保存 20,000 条来源记录，但当前课程包仅附带 10 张本地图片及配对信息（\code{demo_data/cases.json}）与参考向量（\code{reference.npz}），未附带教师训练代码、完整图片集或独立划分，因此本实验不声称已完成 20,000 候选测试。
 
-实验按“45 处逐步填空并独立提交 $\to$ 参考数值核对 $\to$ 8 项数学不变性与 7 项单元测试 $\to$ 全演示图库排名与文本消融 $\to$ 错例与交互分析”的顺序开展。消融实验固定图像、候选集合、权重、预处理和排序方式，仅改变文本输入内容。
+实验按“45 处逐步填空并独立提交 $\to$ 参考数值核对 $\to$ 8 项数学不变性与 8 项单元测试 $\to$ 全演示图库排名与文本消融 $\to$ 错例与交互分析”的顺序开展。消融实验固定图像、候选集合、权重、预处理和排序方式，仅改变文本输入内容。
 
 \begin{table}[H]\centering\footnotesize
 \setlength{\tabcolsep}{8pt}
@@ -228,11 +228,11 @@ python test.py --text "a panda relaxing" --output results
 \end{table}
 
 \subsection{补充数学性质检查与自动化单元测试}
-为避免仅凭最终命中率掩盖中间计算偏差，\code{verify_numerics.py} 覆盖 8 项机制检查（结果存 \code{evaluation/} 下的 \code{numerical_validation.json}），\code{test_edge_cases.py} 另用标准库 \code{unittest} 提供 7 项自动化单元与 CLI 导出测试（\code{python -m unittest discover -v}：7/7 通过，耗时约 7.0 s）：
+为避免仅凭最终命中率掩盖中间计算偏差，\code{verify_numerics.py} 覆盖 8 项机制检查（结果存 \code{evaluation/} 下的 \code{numerical_validation.json}），\code{test_edge_cases.py} 另用标准库 \code{unittest} 提供 8 项自动化单元与 CLI 测试（\code{python -m unittest discover -v}：8/8 通过，耗时约 8.5 s）：
 \begin{enumerate}
  \item 切块顺序与注意力参考：合成图逐块核对 98 个 patch 完全相等；$B=2,L=4,D=8,H=2$ 双精度小模型有／无因果掩码对比标量 softmax 最大绝对误差 $1.11\times10^{-16}$。
  \item 因果掩码、双残差与首个 EOT：扰动未来位置不影响前序输出；零分支权重下残差块保持恒等；双 EOT 序列准确池化首个 EOT；真实文本首个 EOT 后改为 1234 输出最大差为 0。
- \item 损失闭式值、合批一致性与 CLI 导出：3 对单位正交向量（$\alpha=2$）实测损失等于 $\log(e^2+2)-2\approx0.239545$，同向量损失 $\log 3$，单对损失 0，$\alpha=500$ 保持有限；真实图像合批与逐张最大差 $1.118\times10^{-7}$；\code{rank} 精确同分保持原序；\code{test.py --text/--image --output} 导出图片、文本与 JSON 全部通过。
+ \item 损失闭式值、合批一致性与 CLI 导出：3 对单位正交向量（$\alpha=2$）实测损失等于 $\log(e^2+2)-2\approx0.239545$，同向量损失 $\log 3$，单对损失 0，$\alpha=500$ 保持有限；真实图像合批与逐张最大差 $1.118\times10^{-7}$；\code{rank} 精确同分保持原序；缺失图片路径在加载模型前即返回退出码 2 与简短错误提示；\code{test.py --text/--image --output} 导出图片、文本与 JSON 全部通过。
 \end{enumerate}
 
 \subsection{全演示图库双向检索与文本输入消融}
@@ -296,7 +296,7 @@ caption+标题 & 图搜文 & 100\% & 100\% & 1.0000 & 1.00 & 1\\
 当前证据支持实现与教师 FP32 参考一致、演示配对检索成功及标题消融下降，但存在五处明确局限：（1）仅有 10 对精选成功案例，训练重叠未知，每错 1 条即变动 10 个百分点，不能代表完整数据集泛化；（2）仅标注原始配对，未标注其他语义相近候选；（3）三组消融复用同一批 10 对样本，不可视为 60 个独立样本；（4）虽可对中文执行 BPE 编码，但未做中文检索评估；（5）无匹配查询仍返回 Top-1，且余弦分差不是校准概率。
 
 \subsection{后续改进方向与实验总结}
-后续应在补齐完整图片与独立划分后按规模报告 R@K，引入无匹配查询以在验证集标定拒识阈值；工程上可缓存图库向量、批量编码，并在确认课程允许与数值一致前提下优化 GELU 标量循环。综上，本项目完成了全部 45 处 NumPy 填空与 45 笔独立提交，实现了真实 OpenCLIP ViT-B-32 双向图文检索及对称损失计算，并通过参考误差、8 项数学检查、7 项自动化测试与 3 组消融实验形成了可复现的实测证据链。
+后续应在补齐完整图片与独立划分后按规模报告 R@K，引入无匹配查询以在验证集标定拒识阈值；工程上可缓存图库向量、批量编码，并在确认课程允许与数值一致前提下优化 GELU 标量循环。综上，本项目完成了全部 45 处 NumPy 填空与 45 笔独立提交，实现了真实 OpenCLIP ViT-B-32 双向图文检索及对称损失计算，并通过参考误差、8 项数学检查、8 项自动化测试与 3 组消融实验形成了可复现的实测证据链。
 
 \begin{thebibliography}{5}
 \raggedright\footnotesize
@@ -310,7 +310,7 @@ caption+标题 & 图搜文 & 100\% & 100\% & 1.0000 & 1.00 & 1\\
 \clearpage
 \appendix
 \section{仓库定位、复现文件与干净检出报告编译}
-仓库地址：\url{https://github.com/stellar888999-arch/szu-python-numpy-openclip}。核心验证与报告产物包括 \code{verify_numerics.py}（输出 \code{numerical_validation.json}）、\code{evaluate.py}（输出 \code{results.json}，含相似度矩阵与源码／权重 SHA-256，均位于 \code{evaluation/}）、\code{test_edge_cases.py}（7 项 \code{unittest}）及 \code{report/make_figures.py}（生成全部图表、误差宏与提交索引）。
+仓库地址：\url{https://github.com/stellar888999-arch/szu-python-numpy-openclip}。核心验证与报告产物包括 \code{verify_numerics.py}（输出 \code{numerical_validation.json}）、\code{evaluate.py}（输出 \code{results.json}，含相似度矩阵与源码／权重 SHA-256，均位于 \code{evaluation/}）、\code{test_edge_cases.py}（8 项 \code{unittest}）及 \code{report/make_figures.py}（生成全部图表、误差宏与提交索引）；\code{output/latex/} 下的同步源码包 \code{2025681092_黄锐涵_OpenCLIP报告源码.zip} 与 \code{report/} 逐文件一致，可直接解压编译。
 
 报告依赖 \code{xeCJK} 字体 \code{Noto Serif CJK SC}（缺失时自动回退 Windows 宋体 \code{SimSun} 或 \code{FandolSong}）。在干净检出（不含被忽略的 \code{report/build/}）的项目根目录可独立复制执行以下任一流程：
 \begin{lstlisting}[language={}]

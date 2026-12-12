@@ -12,6 +12,7 @@
 - `measured_values.tex`：从数值验证结果生成的误差和损失宏。
 - `commit_table.tex`：45 处填空的紧凑三栏 Git 提交索引。
 - `../output/pdf/2025681092_黄锐涵_OpenCLIP实验报告.pdf`：最终交付 PDF。
+- `../output/latex/2025681092_黄锐涵_OpenCLIP报告源码.zip`：与本目录同步打包的独立可编译 LaTeX 源码 ZIP（含 `main.tex`、`measured_values.tex`、`commit_table.tex`、`README.md`、`make_figures.py` 与 `figs/*.pdf`）。
 
 图表内的 G01～G10 对应 `demo_data/cases.json` 的图库顺序。
 
