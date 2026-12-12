@@ -139,12 +139,12 @@ text_out = pooled @ self.projection  # text_projection 为 [512,512] 且按 [in,
 \end{lstlisting}
 \end{minipage}
 \begin{enumerate}[resume]
- \item 双塔池化、投影与对比损失（TODO-05～09）：图像分支对 patch 做无偏置线性投影、拼 CLS 加位置编码，经前置 LN、12 层非因果块、取第 0 位 CLS、后置 LN 并右乘 $[768,512]$ 的 \code{visual.proj} 后归一化；文本分支经 12 层因果块与最终 LN 后按行取\textbf{第一个} EOT 向量右乘 \code{text_projection} 后归一化。配对 batch 大小 $B$ 时，设 $z_{ij}=\alpha S_{ij}$（权重中 $\alpha=\exp(s)=100$），行平移 $\widetilde z_{ij}=z_{ij}-\max_k z_{ik}$ 稳定求双向交叉熵（式~\eqref{eq:loss}）；推理排序直接使用余弦分数 $S$，不做反向传播。
+ \item 双塔池化、投影与对比损失（TODO-05～09）：图像分支对 patch 做无偏置线性投影、拼 CLS 加位置编码，经前置 LN、12 层非因果块、取第 0 位 CLS、后置 LN 并右乘 $[768,512]$ 的 \code{visual.proj} 后归一化；文本分支经 12 层因果块与最终 LN 后按行取\textbf{第一个} EOT 向量右乘 \code{text_projection} 后归一化。配对 batch 大小 $B$ 时，设 $z_{ij}=\alpha S_{ij}$（权重中 $\alpha=\exp(s)=100$），分别对 $Z$ 与 $Z^{\mathsf T}$ 各自按行减最大值得到 $\widetilde z^{(I)}_{ij}=z_{ij}-\max_k z_{ik}$ 与 $\widetilde z^{(T)}_{ji}=z_{ij}-\max_k z_{kj}$，再稳定求双向交叉熵（式~\eqref{eq:loss}）；推理排序直接使用余弦分数 $S$，不做反向传播。
 \end{enumerate}
 \begin{equation}\label{eq:loss}
  \mathcal L=\frac12\left[
- \frac1B\sum_i\Bigl(\log\sum_j e^{\widetilde z_{ij}}-\widetilde z_{ii}\Bigr)
- +\frac1B\sum_j\Bigl(\log\sum_i e^{\widetilde z^{\mathsf T}_{ji}}-\widetilde z^{\mathsf T}_{jj}\Bigr)
+ \frac1B\sum_i\Bigl(\log\sum_j e^{\widetilde z^{(I)}_{ij}}-\widetilde z^{(I)}_{ii}\Bigr)
+ +\frac1B\sum_j\Bigl(\log\sum_i e^{\widetilde z^{(T)}_{ji}}-\widetilde z^{(T)}_{jj}\Bigr)
  \right].
 \end{equation}
 
@@ -196,7 +196,7 @@ TODO-09 & \code{CLIP.contrastive_loss} & 6 & 温度缩放与行平移稳定双�
 \subsection{运行环境、依赖清单与权重获取}
 实测环境为 Windows 11（x64）、AMD Ryzen 9 8945HX（16 核 32 线程）、Python 3.12.10、NumPy 2.2.6、Pillow 12.3.0，CPU FP32 推理（默认 \code{OPENBLAS_NUM_THREADS=4}）。模型推理依赖文件 \code{requirements.txt} 仅声明 \code{numpy==2.2.6} 与 \code{Pillow==12.3.0}，不依赖 PyTorch、\code{open_clip} 或 SciPy；重绘报告矢量图另需 \code{requirements-report.txt}（增加 \code{matplotlib==3.11.1}）。
 
-模型权重 \code{openclip.npz} 约 585 MiB，未纳入 Git（避免超出免费 GitHub LFS 1 GiB 流量限额）。运行前需从课程压缩包 \code{Python_Final_Project.zip} 中提取 \code{Python_Final_Project/openclip.npz} 放置到项目根目录。模型文件与核心源码的 SHA-256 散列均保存在 \code{evaluation/results.json}，便于核对复现版本。
+模型权重 \code{openclip.npz} 约 585 MiB，随课程附件提供，为保持仓库轻量且与原始大权重分离未纳入 Git。运行前需从课程压缩包 \code{Python_Final_Project.zip} 中提取 \code{Python_Final_Project/openclip.npz} 放置到项目根目录。模型文件与核心源码的 SHA-256 散列均保存在 \code{evaluation/results.json}，便于核对复现版本。
 
 \subsection{完整运行命令与干净检出报告编译}
 在项目根目录依次执行以下命令即可完成依赖安装、参考检查、8 项数学验证、消融评估、8 项单元测试及单次检索导出（无权重文件时 \code{unittest} 仅自动跳过 CLI 导出项，其余 7 项仍可独立运行）：
@@ -338,7 +338,7 @@ caption+标题 & 图搜文 & 100\% & 100\% & 1.0000 & 1.00 & 1\\
 
 \subsection{开发与复核过程中的排错记录}
 \begin{enumerate}
- \item 缺失图片路径的加载前校验：初版 \code{test.py} 在传入不存在的 \code{--image} 路径时会先耗时加载 585 MiB 模型与图库，再抛出 \code{FileNotFoundError} 堆栈。修订后在 \code{main()} 实例化 \code{Test} 之前与交互循环 \code{image:} 分支中前置校验 \code{is_file()}，直接给出简短错误提示并以退出码 2 退出，并补充自动化回归测试。
+ \item 缺失图片路径的前置校验：初版 \code{test.py} 在传入不存在的 \code{--image} 路径时会先耗时加载 585 MiB 模型与图库，再抛出 \code{FileNotFoundError} 堆栈。修订后区分两种入口：命令行 \code{--image} 指向不存在的文件时，在 \code{main()} 实例化 \code{Test} 之前即校验 \code{is_file()}，直接输出简短错误提示并以退出码 2 结束（并补充单元测试覆盖）；进入交互模式后输入无效的 \code{image:} 路径时，则仅提示文件不存在并继续等待下一条查询，不中断会话。
  \item 报告源码包与干净检出编译一致性：复核阶段发现随仓 \code{output/latex/} 源码 ZIP 仍停留在旧版 16 页报告，且干净检出缺少被忽略的 \code{report/build/} 目录。随后统一在文档中补充显式建目录命令，重建源码 ZIP 后逐字节核对 10/10 个文件 SHA-256 一致，并在独立临时目录解压编译验证通过。
 \end{enumerate}
 
