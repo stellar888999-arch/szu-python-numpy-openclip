@@ -23,7 +23,7 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10,
                      'pdf.fonttype': 42, 'axes.spines.top': False, 'axes.spines.right': False})
 ACCENT = '#23675b'
 GRAY = '#87969a'
-WIDTH = (210 - 2 * 25.4) / 25.4  # A4 with the report's one-inch margins.
+WIDTH = (210 - 2 * 19.812) / 25.4  # A4 with the report's 0.78-inch horizontal margins.
 
 
 def save(fig, name):
@@ -32,7 +32,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-fig, ax = plt.subplots(figsize=(WIDTH, 3.3))
+fig, ax = plt.subplots(figsize=(WIDTH, 2.75))
 ax.set_position([.01, .04, .98, .9])
 ax.set(xlim=(0, 12), ylim=(0, 4.2))
 ax.axis('off')
@@ -53,7 +53,7 @@ ax.text(6,3.9,'NumPy OpenCLIP ViT-B-32: dual-encoder inference',ha='center',font
 ax.text(6,.15,'L2-normalize both branches; cosine matrix S = image_features @ text_features.T',ha='center',fontsize=8,color=ACCENT)
 save(fig,'architecture')
 
-fig, axes = plt.subplots(1,3,figsize=(WIDTH,3.0),constrained_layout=True)
+fig, axes = plt.subplots(1,3,figsize=(WIDTH,2.55),constrained_layout=True)
 for ax, experiment, title in zip(axes,results['experiments'],['Caption + headline','Caption only','Headline only']):
     scores=np.array(experiment['image_by_text_cosine_matrix'])
     im=ax.imshow(scores,vmin=.3,vmax=.9,cmap='YlGnBu')
@@ -69,7 +69,7 @@ colorbar.ax.yaxis.label.set_size(9)
 fig.suptitle('Image-text cosine matrices; paired positives on diagonal',fontsize=10)
 save(fig,'similarity_matrices')
 
-fig, ax = plt.subplots(figsize=(WIDTH,3.5),constrained_layout=True)
+fig, ax = plt.subplots(figsize=(WIDTH,2.85),constrained_layout=True)
 positions=np.arange(3)
 for offset,direction,label,color in [(-.18,'text_to_image','Text to image',ACCENT),(.18,'image_to_text','Image to text',GRAY)]:
     values=[e[direction]['metrics']['recall_at_1']*100 for e in results['experiments']]
@@ -82,7 +82,7 @@ ax.set(xticks=positions,xticklabels=['Caption + headline','Caption only','Headli
 ax.legend(loc='lower left',fontsize=8)
 save(fig,'retrieval_ablation')
 
-fig, axes=plt.subplots(2,5,figsize=(WIDTH,3.0))
+fig, axes=plt.subplots(2,5,figsize=(WIDTH,2.6))
 for index,(ax,row) in enumerate(zip(axes.flat,results['gallery'])):
     with Image.open(PROJECT/'demo_data'/row['image']) as image:
         ax.imshow(image)
@@ -92,7 +92,7 @@ fig.suptitle('Local evaluation gallery (10 source-paired images)',fontsize=10)
 fig.tight_layout()
 save(fig,'gallery')
 
-fig, axes=plt.subplots(2,2,figsize=(WIDTH,4.6))
+fig, axes=plt.subplots(2,2,figsize=(WIDTH,3.85))
 for row_index,query_index in enumerate([4,5]):
     experiment=results['experiments'][2]['text_to_image']['details'][query_index]
     top_id=experiment['top3'][0]['article_id']
@@ -128,16 +128,23 @@ for line in history.splitlines():
         step=subject.split(' - ')[0].removeprefix('feat: ')
         fills.append((step,commit))
 assert len(fills)==45
-table=[r'\begin{longtable}{lll|lll}',r'\toprule',r'填空 & Step & 提交 & 填空 & Step & 提交 \\',r'\midrule',r'\endhead']
-for i in range(23):
-    left=fills[i]
-    right=fills[i+23] if i+23<len(fills) else None
-    def cells(item):
-        if item is None:
-            return ' & & '
-        todo,step=item[0].split(' Step ')
-        return todo+' & '+step+r' & \texttt{'+item[1]+'}'
-    table.append(cells(left)+' & '+cells(right)+r' \\')
-table.extend([r'\bottomrule',r'\end{longtable}'])
+rows_per_col=15
+table=[
+    r'\begin{tabular}{@{}lll|lll|lll@{}}',
+    r'\toprule',
+    r'填空 & 步 & 提交 & 填空 & 步 & 提交 & 填空 & 步 & 提交 \\',
+    r'\midrule',
+]
+def _cells(item):
+    if item is None:
+        return ' & & '
+    todo,step=item[0].split(' Step ')
+    return todo+' & '+step+r' & \texttt{'+item[1]+'}'
+for i in range(rows_per_col):
+    c1=fills[i]
+    c2=fills[i+rows_per_col]
+    c3=fills[i+2*rows_per_col]
+    table.append(_cells(c1)+' & '+_cells(c2)+' & '+_cells(c3)+r' \\')
+table.extend([r'\bottomrule',r'\end{tabular}'])
 (ROOT/'commit_table.tex').write_text('\n'.join(table)+'\n',encoding='utf-8')
 print('Generated 5 figure pairs, measured_values.tex and 45-entry commit_table.tex')

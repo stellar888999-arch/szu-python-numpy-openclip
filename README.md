@@ -42,6 +42,7 @@ python test.py --text "a panda relaxing" --output results
 - `test.py`：原始命令行入口及参考检查程序。
 - `evaluate.py`：全演示图库排名评估与文本输入消融。
 - `verify_numerics.py`：参考误差和独立小例／不变性验证。
+- `test_edge_cases.py`：标准库 `unittest` 自动化测试（6 项核心算子边界测试 + 1 项本地权重 CLI `--output` 导出集成测试）。
 
 图像输入为 `[B,3,224,224]`，分为 49 个 32×32 patch，再加入 CLS。文本输入为 `[B,77]`，词表大小为 49,408。两路均有 12 层 Transformer，输出 `[B,512]` 单位向量。图像宽度为 768、12 个头；文本宽度为 512、8 个头。实际权重使用普通 erf GELU，最终投影不转置，文本仅使用因果掩码。
 
@@ -51,12 +52,13 @@ python test.py --text "a panda relaxing" --output results
 python test.py --check
 python verify_numerics.py
 python evaluate.py
+python -m unittest discover -v
 ```
 
 实测环境：Windows 11，AMD Ryzen 9 8945HX，Python 3.12.10、NumPy 2.2.6、Pillow 12.3.0，CPU 推理。
 
 - 原始 token 与参考完全一致；图像和文本向量最大绝对误差分别约为 `4.545e-7`、`2.310e-7`。
-- `test.py --check` 的 10 个指定案例全部通过。
+- `test.py --check` 的 10 个指定案例全部通过；`python -m unittest discover -v` 的 7 项单元与 CLI 导出测试全部通过（无权重文件时仅自动跳过 CLI 导出项，其余 6 项仍可运行）。
 - 切块顺序、标量注意力参考、因果未来不变性、双残差、首个 EOT、损失闭式值及稳定性、真实文本 EOT 后扰动、真实图像合批一致性共 8 项补充检查通过。
 - caption+headline 与仅 caption：两个方向的 Recall@1 均为 100%。
 - 仅 headline：文搜图 Recall@1 为 60%、MRR 为 0.7417；图搜文 Recall@1 为 80%、MRR 为 0.8533；两者 Recall@5 均为 100%。
@@ -77,20 +79,41 @@ python evaluate.py
 
 ## 实验报告
 
-报告采用课程提供的 `Experiment_Report_Template_SZU_Python2026.zip`，保留封面、五个正文部分及教师批阅页。
+报告采用课程提供的 `Experiment_Report_Template_SZU_Python2026.zip`，保留封面、五个正文部分、参考文献、附录及教师批阅页；正文与参考文献、附录合计 **7 页**（总计 9 页含封面与批阅页），严格满足“正文长度控制在 10 页以内”的要求。
 
 - 最终 PDF：`output/pdf/2025681092_黄锐涵_OpenCLIP实验报告.pdf`
 - LaTeX 主文件：`report/main.tex`
 - 图表与复现说明：[report/README.md](report/README.md)
 
-报告图表生成另需 Matplotlib：
+报告依赖 `xeCJK` 字体 `Noto Serif CJK SC`（未安装时自动回退 Windows 宋体 `SimSun` 或 `FandolSong`）。图表重算另需 Matplotlib；以下编译命令均从项目根目录执行，兼容干净检出（自动创建被忽略的 `report/build/` 与 `output/pdf/`）：
 
 ```powershell
+# 重算图表（可选）
 python -m pip install -r requirements-report.txt
 python report/make_figures.py
 ```
 
-使用 XeLaTeX 编译两次，或使用 Tectonic 自动编译。完整源码包可上传 Overleaf，选择 XeLaTeX。
+**方式 1：使用 XeLaTeX（编译两遍）**
+
+```powershell
+Push-Location report
+xelatex -interaction=nonstopmode main.tex
+xelatex -interaction=nonstopmode main.tex
+Pop-Location
+New-Item -ItemType Directory -Force output\pdf | Out-Null
+Copy-Item report\main.pdf "output\pdf\2025681092_黄锐涵_OpenCLIP实验报告.pdf" -Force
+```
+
+**方式 2：使用 Tectonic**
+
+```powershell
+Push-Location report
+New-Item -ItemType Directory -Force build | Out-Null
+tectonic -X compile main.tex --outdir build
+Pop-Location
+New-Item -ItemType Directory -Force output\pdf | Out-Null
+Copy-Item report\build\main.pdf "output\pdf\2025681092_黄锐涵_OpenCLIP实验报告.pdf" -Force
+```
 
 ## Git 记录
 
