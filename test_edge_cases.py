@@ -132,7 +132,20 @@ class NumPyOpenCLIPUnitTests(unittest.TestCase):
 
 
 class CLIIntegrationTests(unittest.TestCase):
-    """End-to-end CLI retrieval and --output export check using local openclip.npz."""
+    """CLI input validation and end-to-end --output export checks."""
+
+    def test_cli_missing_image_fails_fast_without_traceback(self):
+        missing = ROOT / 'nonexistent_image_for_cli_check.jpg'
+        proc = subprocess.run(
+            [sys.executable, 'test.py', '--image', str(missing)],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('Image file not found', proc.stderr)
+        self.assertNotIn('Traceback', proc.stderr)
 
     @unittest.skipUnless(WEIGHTS.is_file(), 'openclip.npz not present in project root')
     def test_cli_text_and_image_output_export(self):

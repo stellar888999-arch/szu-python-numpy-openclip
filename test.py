@@ -82,6 +82,9 @@ class Test:
                 value = value.strip('"').strip("'")
                 kind = 'image' if Path(value).is_file() else 'text'
             value = value.strip('"').strip("'")
+            if kind == 'image' and not Path(value).is_file():
+                print(f'Image file not found: {value}')
+                continue
             results = self.text_to_image(value) if kind == 'text' else self.image_to_text(value)
             self.show(results, kind)
             if output:
@@ -126,6 +129,8 @@ def main():
     parser.add_argument('--interactive', action='store_true')
     parser.add_argument('--check', action='store_true', help='Run reference and ten-case numerical checks')
     args = parser.parse_args()
+    if args.image is not None and not args.image.is_file():
+        parser.error(f'Image file not found: {args.image}')
     interactive = args.interactive or (not args.check and args.text is None and args.image is None)
     if interactive:
         print('正在加载模型和图片库……', flush=True)
