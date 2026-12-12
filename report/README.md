@@ -1,8 +1,8 @@
 # 实验报告源码与构建
 
-本报告使用课程提供的 `Experiment_Report_Template_SZU_Python2026.zip`，保留深圳大学封面、Objectives / Overview / Implementations / Results / Discussion 五个正文部分、参考文献、附录及教师批阅页。模板作者为 Chao Fan、Kewei Ou，2026-10-21 版本由 Ting Shu 更新。
+本报告使用课程提供的 `Experiment_Report_Template_SZU_Python2026.zip`，按课程评分细则四节顺序（1 任务与方法、2 可复现性、3 结果与证据、4 分析与反思）组织，保留深圳大学封面、参考文献、45 笔提交索引附录及教师批阅页。模板作者为 Chao Fan、Kewei Ou，2026-10-21 版本由 Ting Shu 更新。
 
-报告版面采用 10.5 pt 正文与紧凑三栏提交索引，总计 9 页（封面 1 页 + 正文与参考文献、附录 7 页 + 批阅页 1 页），严格满足大项目“正文长度控制在 10 页以内”的要求，正文与附录已写入 GitHub 仓库地址与协作分工说明。
+报告版面采用 10.5 pt 正文与紧凑三栏提交索引，总计 8 页（封面 1 页 + 正文与参考文献、附录 6 页 + 批阅页 1 页），严格满足大项目“正文长度控制在 10 页以内”的要求，正文已写入 GitHub 仓库地址与协作分工说明。
 
 ## 文件
 

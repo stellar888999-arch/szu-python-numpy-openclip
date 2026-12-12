@@ -79,7 +79,7 @@ python -m unittest discover -v
 
 ## 实验报告
 
-报告采用课程提供的 `Experiment_Report_Template_SZU_Python2026.zip`，保留封面、五个正文部分、参考文献、附录及教师批阅页；正文与参考文献、附录合计 **7 页**（总计 9 页含封面与批阅页），严格满足“正文长度控制在 10 页以内”的要求。
+报告采用课程提供的 `Experiment_Report_Template_SZU_Python2026.zip`，按评分细则四节顺序（任务与方法、可复现性、结果与证据、分析与反思）组织，保留封面、参考文献、45 笔提交附录及教师批阅页；正文与参考文献、附录合计 **6 页**（总计 8 页含封面与批阅页），严格满足“正文长度控制在 10 页以内”的要求。
 
 - 最终 PDF：`output/pdf/2025681092_黄锐涵_OpenCLIP实验报告.pdf`
 - 同步 LaTeX 源码包：`output/latex/2025681092_黄锐涵_OpenCLIP报告源码.zip`（与 `report/` 当前源码、提交索引和矢量图逐文件一致，可直接解压编译）
