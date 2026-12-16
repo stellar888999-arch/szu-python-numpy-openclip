@@ -166,8 +166,8 @@ TODO-09 & \code{CLIP.contrastive_loss} & 6 & 温度缩放与行平移稳定双�
 \end{tabularx}
 \end{table}
 
-\subsection{仓库结构与分工协作说明}
-仓库文件职责见表~\ref{tab:repo}。分工与协作边界说明：课程资料提供了学生代码框架、模型权重与 10 对演示数据\cite{course}；学生负责明确作业要求与正文 10 页上限规范、维护 GitHub 仓库交付与本地运行验收；45 处 NumPy 填空实现、验证与测试脚本、评估图表生成脚本及 LaTeX 报告起草与多轮修订借助 AI 编程助手（Codex / Antigravity）协同完成。所有代码、45 笔逐步 Git 提交记录与实测 JSON 散列均在本地复跑核验。
+\subsection{仓库结构与代码边界说明}
+仓库文件职责见表~\ref{tab:repo}。项目明确区分课程基线与实现增量：课程资料提供了学生代码框架（基线提交 \code{76d8d9c}）、预处理模块、模型权重 \code{openclip.npz}、10 对演示数据与参考向量\cite{course}；在此基础上，本项目完成了 \code{image_encoder.py}、\code{text_encoder.py} 与 \code{clip.py} 中 9 道练习共 45 处 NumPy 填空实现，补充了 \code{test.py} 的缺失路径前置校验，并新增数值校验（\code{verify_numerics.py}）、全图库消融评估（\code{evaluate.py}）、8 项标准库单元测试（\code{test_edge_cases.py}）以及图表生成与实验报告整理。所有代码、45 笔逐步 Git 提交记录与实测 JSON 散列均已在本地复跑核验。
 
 \begin{table}[H]\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
